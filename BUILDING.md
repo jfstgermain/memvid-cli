@@ -29,16 +29,16 @@ The two repos must be checked out **side by side** — the CLI references the co
 by absolute path:
 
 ```
-~/dev/perso/
-├── memvid/               # jfstgermain/memvid — forked memvid-core 2.0.140
-└── memvid-cli-2.0.140/   # jfstgermain/memvid-cli — this repo
+~/dev/
+├── memvid/       # jfstgermain/memvid - forked memvid-core 2.0.140
+└── memvid-cli/   # jfstgermain/memvid-cli - this repo
 ```
 
 The wiring lives in this repo's `Cargo.toml`:
 
 ```toml
 [patch.crates-io]
-memvid-core = { path = "/Users/jstgerma/dev/perso/memvid" }
+memvid-core = { path = "/Users/jfstgermain/dev/memvid" }
 ```
 
 Cargo resolves `memvid-core` (and anything depending on it, e.g. `memvid-ask-model`)
@@ -55,7 +55,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 ## Build
 
 ```bash
-cd ~/dev/perso/memvid-cli-2.0.140
+cd ~/dev/memvid-cli
 cargo build --release          # ~3 min cold, <1 min incremental
 ```
 
@@ -76,9 +76,9 @@ The memvid MCP server (`~/dev/memvid-mcp`) shells out to whatever binary
 "memvid": {
   "type": "stdio",
   "command": "node",
-  "args": ["/Users/jstgerma/dev/memvid-mcp/dist/index.js"],
+  "args": ["/Users/jfstgermain/dev/memvid-mcp/dist/index.js"],
   "env": {
-    "MEMVID_PATH": "/Users/jstgerma/dev/perso/memvid-cli-2.0.140/target/release/memvid"
+    "MEMVID_PATH": "/Users/jfstgermain/dev/memvid-cli/target/release/memvid"
   }
 }
 ```
@@ -106,7 +106,7 @@ The core repo also has `examples/fork_capacity_test.rs` which does the same
 test through the library API:
 
 ```bash
-cd ~/dev/perso/memvid
+cd ~/dev/memvid
 cargo run --release --example fork_capacity_test -- /tmp/test.mv2
 ```
 
@@ -114,7 +114,7 @@ cargo run --release --example fork_capacity_test -- /tmp/test.mv2
 
 When upstream releases a new version (e.g. 2.0.141):
 
-1. **Core fork**: `cd ~/dev/perso/memvid && git fetch upstream && git merge upstream/main`
+1. **Core fork**: `cd ~/dev/memvid && git fetch upstream && git merge upstream/main`
    (add `upstream` = `https://github.com/memvid/memvid.git` if not configured).
    Resolve conflicts around the `FORK PATCH` sites if upstream touched them —
    check whether they moved/added capacity gates.
