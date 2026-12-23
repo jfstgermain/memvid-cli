@@ -396,4 +396,4 @@ features = [
 
 # FORK PATCH: build against patched memvid-core (capacity gate removed)
 [patch.crates-io]
-memvid-core = { path = "/Users/jstgerma/dev/perso/memvid" }
+memvid-core = { path = "/Users/jfstgermain/dev/memvid" }
